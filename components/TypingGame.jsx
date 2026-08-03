@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabaseClient";
 
 const TOTAL_TIME = 60;
 
@@ -9,6 +10,14 @@ export default function TypingGame() {
   const [userInput, setUserInput] = useState("");
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
   const [isRunning, setIsRunning] = useState(false);
+
+  useEffect(() => {
+    async function testConnection() {
+      const { data, error } = await supabase.from("scores").select("*");
+      console.log("data:", data, "error:", error);
+    }
+    testConnection();
+  }, []);
 
   useEffect(() => {
     if (!isRunning) return;
