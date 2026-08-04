@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { signup } from "@/app/actions/auth";
+import { signup } from "@/features/auth/actions";
 
 export default function SignupForm({ error }) {
   const [confirmPassword, setConfirmPassword] = useState("");

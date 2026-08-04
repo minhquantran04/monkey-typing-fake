@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { login } from "@/app/actions/auth";
+import { login } from "@/features/auth/actions";
 
 export default function LoginForm({ error }) {
   return (

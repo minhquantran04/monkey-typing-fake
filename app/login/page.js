@@ -1,4 +1,4 @@
-import LoginForm from "@/components/pages/LoginForm";
+import LoginForm from "@/features/auth/LoginForm";
 
 export default async function Page({ searchParams }) {
   const { error } = await searchParams;

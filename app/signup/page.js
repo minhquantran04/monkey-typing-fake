@@ -1,4 +1,4 @@
-import SignupForm from "@/components/pages/SignupForm";
+import SignupForm from "@/features/auth/SignupForm";
 
 export default async function Page({ searchParams }) {
   const { error } = await searchParams;
