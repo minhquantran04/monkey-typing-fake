@@ -23,7 +23,7 @@ export default function ListSampleTextsManagementPage({ texts, page, totalCount,
             Sample Texts
           </h1>
           <Link href="/admin" className="text-sm font-medium underline">
-            ← Back
+            ← Back to Dashboard
           </Link>
         </div>
 
