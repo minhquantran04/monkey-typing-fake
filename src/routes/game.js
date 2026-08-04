@@ -1,6 +1,6 @@
 'use server'
 
-import { createSupabaseServerClient } from '@/src/configs/supabase'
+import { createSupabaseServerClient, createSupabaseAdminClient } from '@/src/configs/supabase'
 
 async function getRandomSampleTextQuery(supabase) {
   const { count, error: countError } = await supabase
@@ -44,7 +44,8 @@ export async function submitScore({ wpm, accuracy }) {
 
   if (!user) return { error: 'Not authenticated' }
 
-  const { error } = await supabase
+  const adminClient = createSupabaseAdminClient()
+  const { error } = await adminClient
     .from('scores')
     .insert({ user_id: user.id, wpm, accuracy })
 

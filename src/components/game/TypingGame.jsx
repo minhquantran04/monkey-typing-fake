@@ -26,6 +26,22 @@ export default function TypingGame({
     userInputRef.current = value;
   }
 
+  function handlePaste(e) {
+    e.preventDefault();
+  }
+
+  function handleCopy(e) {
+    e.preventDefault();
+  }
+
+  function handleCut(e) {
+    e.preventDefault();
+  }
+
+  function handleContextMenu(e) {
+    e.preventDefault();
+  }
+
   async function loadNewText() {
     setLoading(true);
     setFetchError("");
@@ -53,19 +69,18 @@ export default function TypingGame({
   useEffect(() => {
     if (!isRunning) return;
     const id = setInterval(() => {
-      setTimeLeft((t) => {
-        if (t <= 1) {
-          clearInterval(id);
-          setIsRunning(false);
-          finishRound(userInputRef.current, sampleText);
-          return 0;
-        }
-        return t - 1;
-      });
+      setTimeLeft((t) => (t <= 1 ? 0 : t - 1));
     }, 1000);
     return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isRunning]);
+
+  useEffect(() => {
+    if (!isRunning || timeLeft > 0) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- timer reaching 0 must end the round synchronously
+    setIsRunning(false);
+    finishRound(userInputRef.current, sampleText);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isRunning, timeLeft]);
 
   async function handleStart() {
     setUserInput("");
@@ -98,7 +113,11 @@ export default function TypingGame({
           Loading prompt...
         </div>
       ) : (
-        <p className="rounded-lg bg-neutral-100 p-4 text-lg leading-relaxed text-neutral-800 dark:bg-neutral-800 dark:text-neutral-100">
+        <p
+          className="rounded-lg bg-neutral-100 p-4 text-lg leading-relaxed text-neutral-800 dark:bg-neutral-800 dark:text-neutral-100 select-none"
+          onContextMenu={handleContextMenu}
+          onCopy={handleCopy}
+        >
           {sampleText}
         </p>
       )}
@@ -106,6 +125,10 @@ export default function TypingGame({
       <textarea
         value={userInput}
         onChange={handleInputChange}
+        onPaste={handlePaste}
+        onCopy={handleCopy}
+        onCut={handleCut}
+        onContextMenu={handleContextMenu}
         placeholder={isRunning ? "Start typing here..." : "Press Start to play"}
         disabled={!isRunning}
         rows={4}
