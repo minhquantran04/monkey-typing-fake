@@ -1,4 +1,4 @@
-import Home from '@/src/components/pages/Home'
+import Home from '@/src/components/pages/public/Home'
 import { createSupabaseServerClient } from '@/src/configs/supabase'
 import { getRandomSampleText } from '@/src/routes/game'
 import { getProfile } from '@/src/routes/admin'

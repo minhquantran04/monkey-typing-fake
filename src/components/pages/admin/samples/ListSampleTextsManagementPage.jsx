@@ -11,7 +11,7 @@ function truncateContent(content, maxLength = 80) {
 
 const PAGE_SIZE = 25
 
-export default function AdminSampleTexts({ texts, page, totalCount, error }) {
+export default function ListSampleTextsManagementPage({ texts, page, totalCount, error }) {
   const hasPrev = page > 1
   const hasNext = page * PAGE_SIZE < totalCount
 

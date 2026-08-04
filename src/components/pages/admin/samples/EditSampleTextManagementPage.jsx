@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { updateSampleText } from '@/src/routes/admin'
 
-export default function AdminSampleTextEdit({ id, content, error }) {
+export default function EditSampleTextManagementPage({ id, content, error }) {
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-neutral-50 p-6 dark:bg-black">
       <main className="flex w-full max-w-2xl flex-col items-center gap-6">

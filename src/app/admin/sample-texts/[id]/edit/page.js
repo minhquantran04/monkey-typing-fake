@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import AdminSampleTextEdit from '@/src/components/pages/AdminSampleTextEdit'
+import EditSampleTextManagementPage from '@/src/components/pages/admin/samples/EditSampleTextManagementPage'
 import { createSupabaseServerClient } from '@/src/configs/supabase'
 import { getProfile, getSampleTextById } from '@/src/routes/admin'
 
@@ -34,5 +34,5 @@ export default async function Page({ params, searchParams }) {
     redirect('/admin/sample-texts')
   }
 
-  return <AdminSampleTextEdit id={text.id} content={text.content} error={error} />
+  return <EditSampleTextManagementPage id={text.id} content={text.content} error={error} />
 }

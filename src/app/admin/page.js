@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import Admin from "@/src/components/pages/Admin";
+import ViewScoresManagementPage from "@/src/components/pages/admin/scores/ViewScoresManagementPage";
 import { createSupabaseServerClient } from "@/src/configs/supabase";
 import { getProfile, getAllScores } from "@/src/routes/admin";
 
@@ -30,5 +30,5 @@ export default async function Page({ searchParams }) {
 
   const { data: scores, count, error } = await getAllScores(supabase, { page });
 
-  return <Admin scores={scores ?? []} page={page} totalCount={count ?? 0} error={error} />;
+  return <ViewScoresManagementPage scores={scores ?? []} page={page} totalCount={count ?? 0} error={error} />;
 }

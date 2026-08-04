@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import AdminSampleTexts from '@/src/components/pages/AdminSampleTexts'
+import ListSampleTextsManagementPage from '@/src/components/pages/admin/samples/ListSampleTextsManagementPage'
 import { createSupabaseServerClient } from '@/src/configs/supabase'
 import { getProfile, getSampleTexts } from '@/src/routes/admin'
 
@@ -31,6 +31,6 @@ export default async function Page({ searchParams }) {
   const { data: texts, count, error: textsError } = await getSampleTexts(supabase, { page })
 
   return (
-    <AdminSampleTexts texts={texts ?? []} page={page} totalCount={count ?? 0} error={error || textsError} />
+    <ListSampleTextsManagementPage texts={texts ?? []} page={page} totalCount={count ?? 0} error={error || textsError} />
   )
 }
