@@ -69,19 +69,18 @@ export default function TypingGame({
   useEffect(() => {
     if (!isRunning) return;
     const id = setInterval(() => {
-      setTimeLeft((t) => {
-        if (t <= 1) {
-          clearInterval(id);
-          setIsRunning(false);
-          finishRound(userInputRef.current, sampleText);
-          return 0;
-        }
-        return t - 1;
-      });
+      setTimeLeft((t) => (t <= 1 ? 0 : t - 1));
     }, 1000);
     return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isRunning]);
+
+  useEffect(() => {
+    if (!isRunning || timeLeft > 0) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- timer reaching 0 must end the round synchronously
+    setIsRunning(false);
+    finishRound(userInputRef.current, sampleText);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isRunning, timeLeft]);
 
   async function handleStart() {
     setUserInput("");
