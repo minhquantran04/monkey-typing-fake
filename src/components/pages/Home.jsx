@@ -2,7 +2,7 @@ import Link from "next/link";
 import TypingGame from "@/src/components/game/TypingGame";
 import { signOut } from "@/src/routes/auth";
 
-export default function Home({ user, initialSampleText, initialSampleTextError }) {
+export default function Home({ user, initialSampleText, initialSampleTextError, isAdmin }) {
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-neutral-50 p-6 dark:bg-black">
       <main className="flex w-full flex-col items-center gap-6">
@@ -16,6 +16,11 @@ export default function Home({ user, initialSampleText, initialSampleTextError }
             <Link href="/history" className="font-medium underline">
               History
             </Link>
+            {isAdmin && (
+              <Link href="/admin" className="font-medium underline">
+                View All Score
+              </Link>
+            )}
             <form action={signOut}>
               <button
                 type="submit"
@@ -36,16 +41,16 @@ export default function Home({ user, initialSampleText, initialSampleTextError }
           </div>
         )}
 
-        {user ? (
+        {user && !isAdmin ? (
           <TypingGame
             initialSampleText={initialSampleText}
             initialSampleTextError={initialSampleTextError}
           />
-        ) : (
+        ) : !user ? (
           <div className="w-full max-w-2xl rounded-2xl border border-dashed border-neutral-300 bg-white p-8 text-center text-neutral-500 shadow-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400">
             <p>Login to play the typing game.</p>
           </div>
-        )}
+        ) : null}
       </main>
     </div>
   );
