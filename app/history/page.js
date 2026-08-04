@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import History from "@/features/game/History";
-import { createSupabaseServerClient } from "@/utils/supabase/server";
-import { getScoresForUser } from "@/features/game/queries";
+import History from "@/src/components/pages/History";
+import { createSupabaseServerClient } from "@/src/configs/supabase";
+import { getScoresForUser } from "@/src/routes/game";
 
 export default async function Page() {
   const supabase = await createSupabaseServerClient();

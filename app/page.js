@@ -1,6 +1,6 @@
-import Home from "@/features/home/Home";
-import { createSupabaseServerClient } from "@/utils/supabase/server";
-import { getRandomSampleText } from "@/features/game/queries";
+import Home from "@/src/components/pages/Home";
+import { createSupabaseServerClient } from "@/src/configs/supabase";
+import { getRandomSampleText } from "@/src/routes/game";
 
 export default async function Page() {
   const supabase = await createSupabaseServerClient();

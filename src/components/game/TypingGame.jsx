@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getRandomSampleText, submitScore } from "@/features/game/actions";
-import { calculateAccuracy, calculateWpm } from "@/utils/scoring";
+import { getRandomSampleText, submitScore } from "@/src/routes/game";
+import { calculateAccuracy, calculateWpm } from "@/src/utils/scoring";
 
 const TOTAL_TIME = 60;
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import TypingGame from "@/features/game/TypingGame";
-import { signOut } from "@/features/auth/actions";
+import TypingGame from "@/src/components/game/TypingGame";
+import { signOut } from "@/src/routes/auth";
 
 export default function Home({ user, initialSampleText, initialSampleTextError }) {
   return (
