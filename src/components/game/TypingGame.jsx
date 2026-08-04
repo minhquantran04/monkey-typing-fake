@@ -26,6 +26,22 @@ export default function TypingGame({
     userInputRef.current = value;
   }
 
+  function handlePaste(e) {
+    e.preventDefault();
+  }
+
+  function handleCopy(e) {
+    e.preventDefault();
+  }
+
+  function handleCut(e) {
+    e.preventDefault();
+  }
+
+  function handleContextMenu(e) {
+    e.preventDefault();
+  }
+
   async function loadNewText() {
     setLoading(true);
     setFetchError("");
@@ -98,7 +114,11 @@ export default function TypingGame({
           Loading prompt...
         </div>
       ) : (
-        <p className="rounded-lg bg-neutral-100 p-4 text-lg leading-relaxed text-neutral-800 dark:bg-neutral-800 dark:text-neutral-100">
+        <p
+          className="rounded-lg bg-neutral-100 p-4 text-lg leading-relaxed text-neutral-800 dark:bg-neutral-800 dark:text-neutral-100 select-none"
+          onContextMenu={handleContextMenu}
+          onCopy={handleCopy}
+        >
           {sampleText}
         </p>
       )}
@@ -106,6 +126,10 @@ export default function TypingGame({
       <textarea
         value={userInput}
         onChange={handleInputChange}
+        onPaste={handlePaste}
+        onCopy={handleCopy}
+        onCut={handleCut}
+        onContextMenu={handleContextMenu}
         placeholder={isRunning ? "Start typing here..." : "Press Start to play"}
         disabled={!isRunning}
         rows={4}
