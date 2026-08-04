@@ -17,9 +17,14 @@ export default function Admin({ scores, page, totalCount, error }) {
           <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">
             All Users — Score History
           </h1>
-          <Link href="/" className="text-sm font-medium underline">
-            ← Back
-          </Link>
+          <div className="flex gap-3">
+            <Link href="/admin/sample-texts" className="text-sm font-medium underline">
+              Manage Texts
+            </Link>
+            <Link href="/" className="text-sm font-medium underline">
+              ← Back
+            </Link>
+          </div>
         </div>
 
         <div className="w-full rounded-2xl border border-black/10 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-neutral-900">
