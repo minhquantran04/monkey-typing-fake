@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { getRandomSampleText, submitScore } from "@/src/routes/game";
 import { calculateAccuracy, calculateWpm } from "@/src/utils/scoring";
+import { Button } from "@/src/components/ui/button";
+import { Textarea } from "@/src/components/ui/textarea";
+import { Label } from "@/src/components/ui/label";
+import { Card, CardContent } from "@/src/components/ui/card";
+import { Skeleton } from "@/src/components/ui/skeleton";
 
 const TOTAL_TIME = 60;
 
@@ -103,87 +108,95 @@ export default function TypingGame({
   const progress = (timeLeft / TOTAL_TIME) * 100;
 
   return (
-    <div className="w-full max-w-2xl rounded-2xl border border-black/10 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-neutral-900">
-      {fetchError ? (
-        <div className="rounded-lg bg-red-50 p-4 text-center text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
-          {fetchError}
-        </div>
-      ) : loading ? (
-        <div className="flex items-center justify-center rounded-lg border border-dashed border-neutral-300 p-6 text-center text-sm text-neutral-400 dark:border-neutral-700 dark:text-neutral-500">
-          Loading prompt...
-        </div>
-      ) : (
-        <p
-          className="rounded-lg bg-neutral-100 p-4 text-lg leading-relaxed text-neutral-800 dark:bg-neutral-800 dark:text-neutral-100 select-none"
-          onContextMenu={handleContextMenu}
+    <Card className="w-full max-w-2xl">
+      <CardContent>
+        {fetchError ? (
+          <div className="rounded-lg bg-destructive/10 p-4 text-center text-sm text-destructive">
+            {fetchError}
+          </div>
+        ) : loading ? (
+          <div>
+            <Skeleton className="mb-2 h-3 w-24" />
+            <div className="rounded-lg bg-muted p-4">
+              <Skeleton className="mb-2 h-5 w-full bg-foreground/10" />
+              <Skeleton className="mb-2 h-5 w-11/12 bg-foreground/10" />
+              <Skeleton className="h-5 w-3/4 bg-foreground/10" />
+            </div>
+          </div>
+        ) : (
+          <div>
+            <p className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              Sample text
+            </p>
+            <p
+              className="rounded-lg bg-muted p-4 text-lg leading-relaxed text-foreground select-none"
+              onContextMenu={handleContextMenu}
+              onCopy={handleCopy}
+            >
+              {sampleText}
+            </p>
+          </div>
+        )}
+
+        <Label
+          htmlFor="typing-input"
+          className="mt-4 mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase"
+        >
+          Your input
+        </Label>
+        <Textarea
+          id="typing-input"
+          value={userInput}
+          onChange={handleInputChange}
+          onPaste={handlePaste}
           onCopy={handleCopy}
-        >
-          {sampleText}
-        </p>
-      )}
+          onCut={handleCut}
+          onContextMenu={handleContextMenu}
+          placeholder={isRunning ? "Start typing here..." : "Press Start to play"}
+          disabled={!isRunning}
+          rows={4}
+          className="resize-none text-base"
+        />
 
-      <textarea
-        value={userInput}
-        onChange={handleInputChange}
-        onPaste={handlePaste}
-        onCopy={handleCopy}
-        onCut={handleCut}
-        onContextMenu={handleContextMenu}
-        placeholder={isRunning ? "Start typing here..." : "Press Start to play"}
-        disabled={!isRunning}
-        rows={4}
-        className="mt-4 w-full resize-none rounded-lg border border-neutral-300 p-3 text-base outline-none transition focus:border-neutral-500 disabled:cursor-not-allowed disabled:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:focus:border-neutral-400 dark:disabled:bg-neutral-800/50"
-      />
-
-      <div className="mt-4">
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700">
-          <div
-            className="h-full rounded-full bg-neutral-800 transition-all duration-1000 ease-linear dark:bg-neutral-200"
-            style={{ width: `${progress}%` }}
-          />
+        <div className="mt-4">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full rounded-full bg-foreground transition-all duration-1000 ease-linear"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <div className="mt-2 text-sm font-medium text-muted-foreground">
+            Time left: {timeLeft}s
+          </div>
         </div>
-        <div className="mt-2 text-sm font-medium text-neutral-600 dark:text-neutral-300">
-          Time left: {timeLeft}s
-        </div>
-      </div>
 
-      {result ? (
-        <div className="mt-4 rounded-lg bg-neutral-100 p-4 text-sm text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
-          <p>
-            WPM: <span className="font-semibold">{result.wpm}</span>
-          </p>
-          <p>
-            Accuracy: <span className="font-semibold">{result.accuracy}%</span>
-          </p>
-          {saveError ? (
-            <p className="mt-1 text-red-600 dark:text-red-400">
-              Couldn&apos;t save score: {saveError}
+        {result ? (
+          <div className="mt-4 rounded-lg bg-muted p-4 text-sm text-foreground">
+            <p>
+              WPM: <span className="font-semibold">{result.wpm}</span>
             </p>
-          ) : (
-            <p className="mt-1 text-neutral-500 dark:text-neutral-400">
-              Score saved.
+            <p>
+              Accuracy: <span className="font-semibold">{result.accuracy}%</span>
             </p>
-          )}
-        </div>
-      ) : null}
+            {saveError ? (
+              <p className="mt-1 text-destructive">
+                Couldn&apos;t save score: {saveError}
+              </p>
+            ) : (
+              <p className="mt-1 text-muted-foreground">Score saved.</p>
+            )}
+          </div>
+        ) : null}
 
-      <div className="mt-6 flex gap-3">
-        <button
-          type="button"
-          onClick={handleStart}
-          disabled={loading || isRunning}
-          className="rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:bg-neutral-300 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 dark:disabled:bg-neutral-700 dark:disabled:text-neutral-400"
-        >
-          Start
-        </button>
-        <button
-          type="button"
-          onClick={handleReset}
-          className="rounded-lg border border-neutral-300 px-5 py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
+        <div className="mt-6 flex gap-3">
+          <Button type="button" onClick={handleStart} disabled={loading || isRunning}>
+            Start
+          </Button>
+          <Button type="button" variant="outline" onClick={handleReset}>
+            Reset
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
   );
 }

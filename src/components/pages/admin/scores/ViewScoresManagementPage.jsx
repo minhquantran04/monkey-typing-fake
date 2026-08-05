@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Card, CardContent } from "@/src/components/ui/card";
 
 function formatDate(isoString) {
   return new Date(isoString).toLocaleString();
@@ -6,70 +7,75 @@ function formatDate(isoString) {
 
 const PAGE_SIZE = 25;
 
+const navLinkClass =
+  "rounded font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+
 export default function ViewScoresManagementPage({ scores, page, totalCount, error }) {
   const hasPrev = page > 1;
   const hasNext = page * PAGE_SIZE < totalCount;
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-neutral-50 p-6 dark:bg-black">
+    <div className="flex min-h-screen w-full items-center justify-center bg-background p-6">
       <main className="flex w-full max-w-3xl flex-col items-center gap-6">
         <div className="flex w-full items-center justify-between">
-          <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
             All Users — Score History
           </h1>
-          <Link href="/admin" className="text-sm font-medium underline">
+          <Link href="/admin" className={`text-sm ${navLinkClass}`}>
             ← Back to Dashboard
           </Link>
         </div>
 
-        <div className="w-full rounded-2xl border border-black/10 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-neutral-900">
-          {error ? (
-            <p className="p-4 text-center text-sm text-red-500">{error}</p>
-          ) : scores.length === 0 ? (
-            <p className="p-4 text-center text-sm text-neutral-500 dark:text-neutral-400">
-              No scores recorded yet.
-            </p>
-          ) : (
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="text-neutral-500 dark:text-neutral-400">
-                  <th className="px-3 py-2 font-medium">Date</th>
-                  <th className="px-3 py-2 font-medium">User</th>
-                  <th className="px-3 py-2 font-medium">WPM</th>
-                  <th className="px-3 py-2 font-medium">Accuracy</th>
-                </tr>
-              </thead>
-              <tbody>
-                {scores.map((score) => (
-                  <tr
-                    key={score.id}
-                    className="border-t border-neutral-100 text-neutral-800 dark:border-neutral-800 dark:text-neutral-100"
-                  >
-                    <td className="px-3 py-2">{formatDate(score.created_at)}</td>
-                    <td className="px-3 py-2">
-                      {score.user_name ?? score.email ?? score.user_id}
-                    </td>
-                    <td className="px-3 py-2">{score.wpm}</td>
-                    <td className="px-3 py-2">{score.accuracy}%</td>
+        <Card className="w-full">
+          <CardContent>
+            {error ? (
+              <p className="p-4 text-center text-sm text-destructive">{error}</p>
+            ) : scores.length === 0 ? (
+              <p className="p-4 text-center text-sm text-muted-foreground">
+                No scores recorded yet.
+              </p>
+            ) : (
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="text-muted-foreground">
+                    <th className="px-3 py-2 font-medium">Date</th>
+                    <th className="px-3 py-2 font-medium">User</th>
+                    <th className="px-3 py-2 font-medium">WPM</th>
+                    <th className="px-3 py-2 font-medium">Accuracy</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
+                </thead>
+                <tbody>
+                  {scores.map((score) => (
+                    <tr
+                      key={score.id}
+                      className="border-t border-border text-foreground transition hover:bg-muted/50"
+                    >
+                      <td className="px-3 py-2">{formatDate(score.created_at)}</td>
+                      <td className="px-3 py-2">
+                        {score.user_name ?? score.email ?? score.user_id}
+                      </td>
+                      <td className="px-3 py-2">{score.wpm}</td>
+                      <td className="px-3 py-2">{score.accuracy}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </CardContent>
+        </Card>
 
         {totalCount > PAGE_SIZE && (
           <div className="flex w-full items-center justify-between text-sm">
             {hasPrev ? (
-              <Link href={`/admin?page=${page - 1}`} className="font-medium underline">
+              <Link href={`/admin?page=${page - 1}`} className={navLinkClass}>
                 ← Prev
               </Link>
             ) : (
               <span />
             )}
-            <span className="text-neutral-500 dark:text-neutral-400">Page {page}</span>
+            <span className="text-muted-foreground">Page {page}</span>
             {hasNext ? (
-              <Link href={`/admin?page=${page + 1}`} className="font-medium underline">
+              <Link href={`/admin?page=${page + 1}`} className={navLinkClass}>
                 Next →
               </Link>
             ) : (
