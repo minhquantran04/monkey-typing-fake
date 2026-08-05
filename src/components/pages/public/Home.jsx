@@ -21,6 +21,9 @@ export default function Home({ user, initialSampleText, initialSampleTextError, 
             <Link href="/history" className={navLinkClass}>
               History
             </Link>
+            <Link href="/profile" className={navLinkClass}>
+              Profile
+            </Link>
             {isAdmin && (
               <Link href="/admin" className={navLinkClass}>
                 View All Score
