@@ -1,41 +1,43 @@
 import Link from "next/link";
 import TypingGame from "@/src/components/game/TypingGame";
 import { signOut } from "@/src/routes/auth";
+import { Button } from "@/src/components/ui/button";
+import { Card, CardContent } from "@/src/components/ui/card";
+
+const navLinkClass =
+  "rounded font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 export default function Home({ user, initialSampleText, initialSampleTextError, isAdmin }) {
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-neutral-50 p-6 dark:bg-black">
+    <div className="flex min-h-screen w-full items-center justify-center bg-background p-6">
       <main className="flex w-full flex-col items-center gap-6">
-        <h1 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">
           Typing Speed Game
         </h1>
 
         {user ? (
-          <div className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400">
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
             <span>{user.email}</span>
-            <Link href="/history" className="font-medium underline">
+            <Link href="/history" className={navLinkClass}>
               History
             </Link>
             {isAdmin && (
-              <Link href="/admin" className="font-medium underline">
+              <Link href="/admin" className={navLinkClass}>
                 View All Score
               </Link>
             )}
             <form action={signOut}>
-              <button
-                type="submit"
-                className="rounded-lg border border-neutral-300 px-3 py-1.5 font-medium text-neutral-700 transition hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800"
-              >
+              <Button type="submit" variant="outline" size="sm">
                 Logout
-              </button>
+              </Button>
             </form>
           </div>
         ) : (
           <div className="flex items-center gap-3 text-sm">
-            <Link href="/login" className="font-medium underline">
+            <Link href="/login" className={navLinkClass}>
               Login
             </Link>
-            <Link href="/signup" className="font-medium underline">
+            <Link href="/signup" className={navLinkClass}>
               Sign up
             </Link>
           </div>
@@ -47,9 +49,11 @@ export default function Home({ user, initialSampleText, initialSampleTextError, 
             initialSampleTextError={initialSampleTextError}
           />
         ) : !user ? (
-          <div className="w-full max-w-2xl rounded-2xl border border-dashed border-neutral-300 bg-white p-8 text-center text-neutral-500 shadow-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400">
-            <p>Login to play the typing game.</p>
-          </div>
+          <Card className="w-full max-w-2xl border-dashed">
+            <CardContent className="text-center text-muted-foreground">
+              <p>Login to play the typing game.</p>
+            </CardContent>
+          </Card>
         ) : null}
       </main>
     </div>
