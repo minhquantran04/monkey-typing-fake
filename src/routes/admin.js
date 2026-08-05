@@ -9,7 +9,7 @@ const PAGE_SIZE = 25
 export async function getProfile(supabase, userId) {
   return supabase
     .from('profiles')
-    .select('id, user_name, email, role')
+    .select('id, user_name, email, role, avatar_url')
     .eq('id', userId)
     .single()
 }
