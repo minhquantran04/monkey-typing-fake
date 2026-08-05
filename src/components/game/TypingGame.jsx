@@ -7,6 +7,7 @@ import { Button } from "@/src/components/ui/button";
 import { Textarea } from "@/src/components/ui/textarea";
 import { Label } from "@/src/components/ui/label";
 import { Card, CardContent } from "@/src/components/ui/card";
+import { Skeleton } from "@/src/components/ui/skeleton";
 
 const TOTAL_TIME = 60;
 
@@ -114,8 +115,13 @@ export default function TypingGame({
             {fetchError}
           </div>
         ) : loading ? (
-          <div className="flex items-center justify-center rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-            Loading prompt...
+          <div>
+            <Skeleton className="mb-2 h-3 w-24" />
+            <div className="rounded-lg bg-muted p-4">
+              <Skeleton className="mb-2 h-5 w-full bg-foreground/10" />
+              <Skeleton className="mb-2 h-5 w-11/12 bg-foreground/10" />
+              <Skeleton className="h-5 w-3/4 bg-foreground/10" />
+            </div>
           </div>
         ) : (
           <div>
