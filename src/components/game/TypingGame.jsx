@@ -119,7 +119,7 @@ export default function TypingGame({
           </div>
         ) : (
           <div>
-            <p className="mb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            <p className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
               Sample text
             </p>
             <p
@@ -134,7 +134,7 @@ export default function TypingGame({
 
         <Label
           htmlFor="typing-input"
-          className="mt-4 mb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase"
+          className="mt-4 mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase"
         >
           Your input
         </Label>
